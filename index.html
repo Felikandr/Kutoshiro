@@ -1,0 +1,1893 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KUTOSHIRO | Демоническая Искусительница</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ember-primary: #FF4D4D;
+            --ember-secondary: #FF6B6B;
+            --hellfire-orange: #FF8C42;
+            --lava-red: #E63946;
+            --demon-purple: #9D4EDD;
+            --passion-pink: #FF2E93;
+            --obsidian: #0a0a0a;
+            --charcoal: #1A1A1A;
+            --blood-crimson: #8B0000;
+            --shadow-fire: rgba(255, 77, 77, 0.3);
+            --glow-red: #FF0000;
+            --glow-purple: #9D4EDD;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: var(--obsidian);
+            color: var(--ember-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+            font-family: 'Raleway', sans-serif;
+            perspective: 1000px;
+        }
+        
+        h1, h2, h3, h4, .logo-text, .cta-button {
+            font-family: 'Orbitron', sans-serif;
+        }
+        
+        .inferno-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255, 77, 77, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(157, 78, 221, 0.1) 0%, transparent 50%);
+            z-index: -2;
+        }
+        
+        .hellfire-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                repeating-linear-gradient(0deg, 
+                    transparent, 
+                    transparent 2px, 
+                    rgba(255, 77, 77, 0.03) 2px, 
+                    rgba(255, 77, 77, 0.03) 4px);
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .particle {
+            position: absolute;
+            background: var(--glow-red);
+            border-radius: 50%;
+            opacity: 0;
+            animation: float linear infinite;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(20px);
+                opacity: 0;
+            }
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background: rgba(20, 10, 10, 0.8);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 1px solid var(--lava-red);
+            box-shadow: 0 5px 15px rgba(255, 77, 77, 0.2);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--lava-red), var(--demon-purple));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .logo-icon::before {
+            content: '🔥';
+            font-size: 20px;
+            color: white;
+            z-index: 2;
+        }
+        
+        .logo-icon::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: conic-gradient(transparent, var(--glow-red), transparent 30%);
+            animation: rotate 3s linear infinite;
+        }
+        
+        .logo-text {
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(to right, var(--ember-secondary), var(--lava-red), var(--demon-purple));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 10px var(--shadow-fire);
+            letter-spacing: 1px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+            align-items: center;
+        }
+        
+        nav a {
+            color: var(--ember-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+            font-size: 18px;
+            padding: 5px 0;
+        }
+        
+        nav a:hover {
+            color: var(--ember-primary);
+            text-shadow: 0 0 8px var(--lava-red);
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(to right, var(--lava-red), var(--demon-purple));
+            transition: width 0.3s;
+        }
+        
+        nav a:hover::after {
+            width: 100%;
+        }
+        
+        .lock-btn {
+            background: linear-gradient(135deg, var(--lava-red), var(--demon-purple));
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 0 10px rgba(255, 77, 77, 0.3);
+        }
+        
+        .lock-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 15px rgba(255, 77, 77, 0.5);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--ember-primary);
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 180px 0 120px;
+            text-align: center;
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            backdrop-filter: blur(5px);
+            background: rgba(25, 15, 15, 0.5);
+            flex-direction: column;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255, 77, 77, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: -1;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 25px;
+            background: linear-gradient(to right, var(--ember-primary), var(--lava-red), var(--demon-purple));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 20px rgba(255, 77, 77, 0.5);
+            line-height: 1.2;
+            letter-spacing: 2px;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            color: var(--ember-secondary);
+            text-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, var(--lava-red), var(--demon-purple));
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 77, 77, 0.3);
+            border: 1px solid var(--hellfire-orange);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: 0.5s;
+        }
+        
+        .cta-button:hover::before {
+            left: 100%;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 77, 77, 0.5);
+        }
+        
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+        
+        .floating-element {
+            position: absolute;
+            opacity: 0.7;
+            filter: drop-shadow(0 0 5px var(--glow-red));
+        }
+        
+        .floating-element:nth-child(1) {
+            top: 20%;
+            left: 10%;
+            animation: float-element 15s ease-in-out infinite;
+        }
+        
+        .floating-element:nth-child(2) {
+            top: 60%;
+            right: 10%;
+            animation: float-element 18s ease-in-out infinite reverse;
+        }
+        
+        .floating-element:nth-child(3) {
+            bottom: 20%;
+            left: 20%;
+            animation: float-element 12s ease-in-out infinite;
+        }
+        
+        @keyframes float-element {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(10deg);
+            }
+        }
+        
+        /* Features Section */
+        .features {
+            backdrop-filter: blur(5px);
+            padding: 120px 0;
+            background: rgba(25, 15, 15, 0.5);
+            border-top: 1px solid rgba(230, 57, 70, 0.2);
+            border-bottom: 1px solid rgba(230, 57, 70, 0.2);
+            position: relative;
+        }
+        
+        .features::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 30% 20%, rgba(157, 78, 221, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 70% 80%, rgba(255, 77, 77, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 70px;
+            position: relative;
+        }
+        
+        .section-header h2 {
+            font-size: 3rem;
+            color: var(--ember-primary);
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px var(--shadow-fire);
+            letter-spacing: 1px;
+        }
+        
+        .section-header p {
+            color: var(--ember-secondary);
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.2rem;
+        }
+        
+        .section-header::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(to right, var(--lava-red), var(--demon-purple));
+            margin: 20px auto 0;
+            border-radius: 2px;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+        
+        .feature-card {
+            background: rgba(30, 15, 20, 0.7);
+            border-radius: 15px;
+            padding: 40px 30px;
+            text-align: center;
+            border: 1px solid rgba(230, 57, 70, 0.3);
+            transition: all 0.3s;
+            backdrop-filter: blur(5px);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 77, 77, 0.05), rgba(157, 78, 221, 0.05));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--lava-red);
+            box-shadow: 0 10px 25px rgba(255, 77, 77, 0.2);
+        }
+        
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 25px;
+            background: linear-gradient(135deg, var(--lava-red), var(--demon-purple));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 77, 77, 0.3);
+            position: relative;
+        }
+        
+        .feature-icon::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 2px solid var(--glow-red);
+            opacity: 0;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                opacity: 0.8;
+            }
+            100% {
+                transform: scale(1.5);
+                opacity: 0;
+            }
+        }
+        
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--ember-primary);
+        }
+        
+        .feature-card p {
+            color: var(--ember-secondary);
+        }
+        
+        /* Lore Section */
+        .lore {
+            backdrop-filter: blur(5px);
+            padding: 120px 0;
+            background: rgba(25, 15, 15, 0.5);
+            position: relative;
+        }
+        
+        .lore::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 70% 30%, rgba(157, 78, 221, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 30% 70%, rgba(255, 77, 77, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        
+        .lore-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .lore-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--ember-secondary);
+        }
+        
+        .lore-text p {
+            margin-bottom: 20px;
+        }
+        
+        .lore-visual {
+            height: 400px;
+            border-radius: 10px;
+            background: rgba(30, 15, 20, 0.7);
+            border: 1px solid rgba(230, 57, 70, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .lore-visual::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(transparent, var(--glow-red), transparent 30%);
+            animation: rotate 3s linear infinite;
+            opacity: 0.1;
+        }
+        
+        .lore-visual span {
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 0 10px rgba(0,0,0,0.5);
+            background: rgba(20, 10, 10, 0.7);
+            padding: 10px 20px;
+            border-radius: 5px;
+            border: 1px solid var(--lava-red);
+        }
+        
+        /* Streams Section */
+        .streams {
+            backdrop-filter: blur(5px);
+            padding: 120px 0;
+            background: rgba(25, 15, 15, 0.5);
+            border-top: 1px solid rgba(230, 57, 70, 0.2);
+            border-bottom: 1px solid rgba(230, 57, 70, 0.2);
+            position: relative;
+        }
+        
+        .streams::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 50% 50%, rgba(255, 77, 77, 0.05) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        
+        .streams-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .stream-card {
+            background: rgba(30, 15, 20, 0.7);
+            border-radius: 15px;
+            padding: 30px;
+            border: 1px solid rgba(230, 57, 70, 0.3);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stream-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--lava-red), var(--demon-purple));
+            opacity: 0.7;
+        }
+        
+        .stream-card:hover {
+            border-color: var(--lava-red);
+            box-shadow: 0 10px 20px rgba(255, 77, 77, 0.2);
+        }
+        
+        .stream-info {
+            margin-bottom: 20px;
+        }
+        
+        .stream-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--ember-primary);
+        }
+        
+        .stream-date {
+            color: var(--ember-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        .stream-description {
+            color: var(--ember-secondary);
+            margin-bottom: 20px;
+        }
+        
+        .stream-link {
+            display: inline-block;
+            padding: 8px 20px;
+            background: linear-gradient(135deg, var(--lava-red), var(--demon-purple));
+            color: white;
+            text-decoration: none;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+        
+        .stream-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 77, 77, 0.3);
+        }
+        
+        /* Gallery Section */
+        .gallery {
+            backdrop-filter: blur(5px);
+            background: rgba(25, 15, 15, 0.5);
+            padding: 120px 0;
+            position: relative;
+        }
+        
+        .gallery::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 70% 30%, rgba(157, 78, 221, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 30% 70%, rgba(255, 77, 77, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .gallery-item {
+            height: 250px;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid rgba(230, 57, 70, 0.3);
+            transition: all 0.3s;
+            background: rgba(30, 15, 20, 0.7);
+        }
+        
+        .gallery-item:hover {
+            transform: scale(1.05);
+            border-color: var(--lava-red);
+            box-shadow: 0 10px 20px rgba(255, 77, 77, 0.2);
+        }
+        
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .gallery-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .gallery-img::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(transparent, var(--glow-red), transparent 30%);
+            animation: rotate 3s linear infinite;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .gallery-item:hover .gallery-img::before {
+            opacity: 0.3;
+        }
+        
+        .gallery-upload {
+            display: flex;
+            justify-content: center;
+            margin-top: 40px;
+        }
+        
+        .upload-btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, var(--lava-red), var(--demon-purple));
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 77, 77, 0.3);
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .upload-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 77, 77, 0.5);
+        }
+        
+        #file-input {
+            display: none;
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            backdrop-filter: blur(5px);
+            padding: 120px 0;
+            background: rgba(25, 15, 15, 0.5);
+            border-top: 1px solid rgba(230, 57, 70, 0.2);
+            border-bottom: 1px solid rgba(230, 57, 70, 0.2);
+            position: relative;
+        }
+        
+        .testimonials::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 50% 50%, rgba(255, 77, 77, 0.05) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .testimonial-card {
+            background: rgba(30, 15, 20, 0.7);
+            border-radius: 15px;
+            padding: 30px;
+            border: 1px solid rgba(230, 57, 70, 0.3);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .testimonial-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--lava-red), var(--demon-purple));
+            opacity: 0.7;
+        }
+        
+        .testimonial-card:hover {
+            border-color: var(--lava-red);
+            box-shadow: 0 10px 20px rgba(255, 77, 77, 0.2);
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            color: var(--ember-secondary);
+            position: relative;
+        }
+        
+        .testimonial-text::before {
+            content: """;
+            font-size: 60px;
+            color: var(--lava-red);
+            position: absolute;
+            top: -20px;
+            left: -10px;
+            opacity: 0.3;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--lava-red), var(--demon-purple));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .author-avatar::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 1px solid var(--glow-red);
+            opacity: 0;
+            animation: pulse 2s infinite;
+        }
+        
+        .author-info h4 {
+            color: var(--ember-primary);
+            margin-bottom: 5px;
+        }
+        
+        .author-info p {
+            color: var(--ember-secondary);
+            font-size: 0.9rem;
+        }
+        
+        /* Footer */
+        footer {
+            backdrop-filter: blur(5px);
+            background: rgba(15, 8, 8, 0.9);
+            padding: 70px 0 30px;
+            border-top: 1px solid rgba(230, 57, 70, 0.2);
+            position: relative;
+        }
+        
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(157, 78, 221, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 77, 77, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 50px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .footer-section h3 {
+            color: var(--ember-primary);
+            margin-bottom: 25px;
+            font-size: 1.4rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--lava-red);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: var(--ember-secondary);
+            text-decoration: none;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .footer-links a:hover {
+            color: var(--lava-red);
+            transform: translateX(5px);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-link {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(230, 57, 70, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            border: 1px solid rgba(230, 57, 70, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .social-link::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--lava-red), var(--demon-purple));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .social-link i {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .social-link:hover::before {
+            opacity: 1;
+        }
+        
+        .social-link:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(255, 77, 77, 0.3);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--ember-secondary);
+            font-size: 0.9rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Animations */
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* VR Effect */
+        .vr-effect {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.15;
+            background: 
+                /* Основные VR круги */
+                radial-gradient(circle at 20% 50%, rgba(255, 77, 77, 0.25) 0%, transparent 40%),
+                radial-gradient(circle at 80% 50%, rgba(157, 78, 221, 0.25) 0%, transparent 40%),
+                /* Дополнительные акцентные точки */
+                radial-gradient(circle at 50% 20%, rgba(255, 140, 66, 0.15) 0%, transparent 30%),
+                radial-gradient(circle at 50% 80%, rgba(255, 46, 147, 0.15) 0%, transparent 30%),
+                /* Фоновый градиент */
+                linear-gradient(45deg, rgba(30, 10, 10, 0.1) 0%, rgba(40, 10, 20, 0.1) 100%);
+            mix-blend-mode: overlay;
+            
+            /* Анимация пульсации */
+            animation: vrPulse 4s ease-in-out infinite alternate;
+            
+            /* Текстура сканирующих линий */
+            background-image: 
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 2px,
+                    rgba(255, 77, 77, 0.03) 2px,
+                    rgba(255, 77, 77, 0.03) 4px
+                );
+            
+            /* Эффект виньетки */
+            box-shadow: inset 0 0 150px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Анимация пульсации */
+        @keyframes vrPulse {
+            0% {
+                opacity: 0.1;
+                filter: hue-rotate(0deg) blur(0.5px);
+            }
+            50% {
+                opacity: 0.2;
+                filter: hue-rotate(90deg) blur(1px);
+            }
+            100% {
+                opacity: 0.15;
+                filter: hue-rotate(180deg) blur(0.5px);
+            }
+        }
+
+        /* Дополнительный слой с сеткой */
+        .vr-effect::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                /* Горизонтальные линии */
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 20px,
+                    rgba(157, 78, 221, 0.05) 20px,
+                    rgba(157, 78, 221, 0.05) 21px
+                ),
+                /* Вертикальные линии */
+                repeating-linear-gradient(
+                    90deg,
+                    transparent,
+                    transparent 20px,
+                    rgba(255, 77, 77, 0.05) 20px,
+                    rgba(255, 77, 77, 0.05) 21px
+                );
+            pointer-events: none;
+            mix-blend-mode: soft-light;
+            animation: gridMove 20s linear infinite;
+        }
+
+        /* Анимация движения сетки */
+        @keyframes gridMove {
+            0% {
+                background-position: 0 0;
+            }
+            100% {
+                background-position: 40px 40px;
+            }
+        }
+
+        /* Эффект частиц (опционально) */
+        .vr-effect::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 30% 40%, rgba(255, 77, 77, 0.1) 2px, transparent 3px),
+                radial-gradient(circle at 70% 60%, rgba(157, 78, 221, 0.1) 2px, transparent 3px),
+                radial-gradient(circle at 40% 70%, rgba(255, 140, 66, 0.1) 1px, transparent 2px),
+                radial-gradient(circle at 60% 30%, rgba(255, 46, 147, 0.1) 1px, transparent 2px);
+            background-size: 200px 200px, 150px 150px, 100px 100px, 120px 120px;
+            animation: particlesFloat 30s ease-in-out infinite;
+            mix-blend-mode: screen;
+        }
+
+        @keyframes particlesFloat {
+            0%, 100% {
+                background-position: 0 0, 100px 50px, 50px 100px, 150px 25px;
+            }
+            50% {
+                background-position: 100px 100px, 200px 150px, 150px 200px, 250px 125px;
+            }
+        }
+        
+        /* Модальное окно */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 10000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: rgba(30, 15, 20, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            border: 2px solid var(--lava-red);
+            box-shadow: 0 0 30px rgba(255, 77, 77, 0.5);
+            position: relative;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            color: var(--ember-secondary);
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .close-modal:hover {
+            color: var(--ember-primary);
+            transform: scale(1.2);
+        }
+        
+        .modal-title {
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--ember-primary);
+            font-size: 1.5rem;
+        }
+        
+        .secret-images {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .secret-image {
+            height: 120px;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid var(--lava-red);
+        }
+        
+        .secret-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: blur(15px);
+        }
+        
+        .secret-image.locked::after {
+            content: '🔒';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 24px;
+            color: white;
+            text-shadow: 0 0 10px rgba(0, 0, 0, 0.7);
+        }
+        
+        .password-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .password-input {
+            background: rgba(20, 10, 10, 0.7);
+            border: 1px solid var(--lava-red);
+            border-radius: 10px;
+            padding: 12px 15px;
+            color: var(--ember-primary);
+            font-size: 1.1rem;
+            text-align: center;
+            letter-spacing: 5px;
+        }
+        
+        .password-input::placeholder {
+            color: var(--ember-secondary);
+            opacity: 0.7;
+        }
+        
+        .submit-password {
+            background: linear-gradient(135deg, var(--lava-red), var(--demon-purple));
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .submit-password:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 77, 77, 0.3);
+        }
+        
+        .password-error {
+            color: var(--lava-red);
+            text-align: center;
+            margin-top: 10px;
+            font-size: 0.9rem;
+            display: none;
+        }
+        
+        /* Responsive */
+        @media (max-width: 968px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                gap: 20px;
+            }
+            
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .lore-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            nav ul {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(20, 10, 10, 0.95);
+                padding: 20px;
+                border-top: 1px solid var(--lava-red);
+            }
+            
+            nav ul.show {
+                display: flex;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .cta-button{
+            	margin-bottom:20px;
+            }
+            .section-header h2 {
+                font-size: 2.5rem;
+            }
+            
+            .floating-elements {
+                display: none;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+            
+            .secret-images {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .section-header h2 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .feature-card, .stream-card, .testimonial-card {
+                padding: 20px 15px;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="inferno-bg"></div>
+    
+    <div class="particles" id="particles"></div>
+    <div class="vr-effect"></div>
+    
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon"></div>
+                    <div class="logo-text">KUTOSHIRO</div>
+                </div>
+                <button class="mobile-menu-btn" id="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <nav>
+                    <ul id="nav-menu">
+                        <li><a href="#home">Главная</a></li>
+                        <li><a href="#about">Обо мне</a></li>
+                        <li><a href="#lore">История</a></li>
+                        <li><a href="#streams">Стримы</a></li>
+                        <li><a href="#gallery">Галерея</a></li>
+                        <li><a href="#contact">Контакты</a></li>
+                        <li>
+                            <button class="lock-btn" id="lock-btn" title="Секретный раздел">
+                                <i class="fas fa-lock"></i>
+                            </button>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Модальное окно с секретными изображениями -->
+    <div class="modal" id="secret-modal">
+        <div class="modal-content">
+            <button class="close-modal" id="close-modal">&times;</button>
+            <h2 class="modal-title">Секретный раздел</h2>
+            <p style="text-align: center; color: var(--ember-secondary); margin-bottom: 20px;">
+                Введите пароль из 4 цифр, чтобы открыть эксклюзивные изображения
+            </p>
+            <div class="secret-images">
+                <div class="secret-image locked">
+                    <img src="https://i.postimg.cc/L8rMH66n/Bez-nazvania129-20251027165442.png" alt="Секретное изображение 1">
+                </div>
+                <div class="secret-image locked">
+                    <img src="https://i.postimg.cc/KYqpZ05n/Bez-nazvania129-20251027165746.png" alt="Секретное изображение 2">
+                </div>
+                <div class="secret-image locked">
+                    <img src="https://i.postimg.cc/J4NTyrqJ/Bez-nazvania129-20251027165733.png" alt="Секретное изображение 3">
+                </div>
+            </div>
+            <form class="password-form" id="password-form">
+                <input type="text" class="password-input" id="password-input" placeholder="XXXX" maxlength="4" pattern="[0-9]{4}">
+                <button type="submit" class="submit-password">Открыть</button>
+                <div class="password-error" id="password-error">Неверный пароль. Попробуйте снова.</div>
+            </form>
+        </div>
+    </div>
+
+    <section class="hero" id="home">
+        <div class="floating-elements">
+            <div class="floating-element">🔥</div>
+            <div class="floating-element">👹</div>
+            <div class="floating-element">💋</div>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <h1>KUTOSHIRO</h1>
+                <p>Демоническая искусительница из огненных глубин преисподней. Позволь себе погрузиться в мир запретных желаний и темных наслаждений.</p>
+                <a href="https://www.twitch.tv/kutoshiro" class="cta-button">Прикоснуться к страсти</a>
+                <a href="https://t.me/kutoshinarium" class="cta-button">Окунуться в неё</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="features" id="about">
+        <div class="container">
+            <div class="section-header">
+                <h2>ТЕМНАЯ СТРАСТЬ</h2>
+                <p>Откройте силы, которые скрываются за огненным фасадом демонической искусительницы</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <h3>Огненная Магия</h3>
+                    <p>Контроль над пламенем преисподней и управление энергией страсти и желания. Позволь мне разжечь огонь в твоей душе.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Искушение</h3>
+                    <p>Манипуляция желаниями и пробуждение скрытых страстей в сердцах смертных. Открой мне свои самые сокровенные фантазии.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3>Проникновение</h3>
+                    <p>Проникновение в тайны человеческих душ и чтение их самых сокровенных желаний. Я знаю, о чем ты мечтаешь по ночам.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="lore" id="lore">
+        <div class="container">
+            <div class="section-header">
+                <h2>ИСТОРИЯ KUTOSHIRO</h2>
+                <p>Происхождение демонической искусительницы из огненной преисподней</p>
+            </div>
+            <div class="lore-content">
+                <div class="lore-text">
+                    <p>Kutoshiro родилась в огненных глубинах преисподней, где пламя вечной страсти переплетается с энергией темных желаний. Ее создание было результатом союза древнего демона и падшего ангела, что наделило ее уникальной силой.</p>
+                    <p>В ранние дни своего существования она бродила по залам вечного огня и руинам забытых храмов, изучая темные искусства соблазнения, которые когда-то были доступны лишь высшим демонам. Со временем она освоила контроль над огненными элементами, научившись разжигать страсть в сердцах смертных и создавать иллюзии из чистого желания.</p>
+                    <p>Теперь Kutoshiro существует на стыке двух миров - демонического и человеческого. Ее способности позволяют ей пробуждать скрытые желания, управлять энергией страсти и создавать заклинания, которые нарушают границы между реальностью и фантазией.</p>
+                    <p>Ее миссия - исследовать пределы человеческих желаний, объединяя магию и страсть, и делиться своими открытиями с теми, кто достаточно смел, чтобы заглянуть в бездну собственной души.</p>
+                </div>
+                <div class="lore-visual">
+                    <img src="https://i.postimg.cc/SRDVw32F/IMG-20251026-191346-425.jpg" alt="Kutoshiro Art 1">
+            
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="streams" id="streams">
+        <div class="container">
+            <div class="section-header">
+                <h2>ПОСЛЕДНИЕ СТРИМЫ</h2>
+                <p>Присоединяйтесь к страстным трансляциям Kutoshiro</p>
+            </div>
+            <div class="streams-grid">
+                <div class="stream-card">
+                    <div class="stream-info">
+                        <h3 class="stream-title">Искусство соблазнения</h3>
+                        <div class="stream-date">15 ноября 2023</div>
+                        <p class="stream-description">Изучаем основы демонического искушения: от простых приемов до управления энергией желания. Открой для себя темную сторону наслаждения.</p>
+                    </div>
+                    <a href="#" class="stream-link">Смотреть запись</a>
+                </div>
+                <div class="stream-card">
+                    <div class="stream-info">
+                        <h3 class="stream-title">Огненные руны и их применение</h3>
+                        <div class="stream-date">8 ноября 2023</div>
+                        <p class="stream-description">Погружение в мир пламенной магии и создание защитных барьеров из чистой страсти. Научись управлять энергией влечения.</p>
+                    </div>
+                    <a href="#" class="stream-link">Смотреть запись</a>
+                </div>
+                <div class="stream-card">
+                    <div class="stream-info">
+                        <h3 class="stream-title">Q&A: Ответы на вопросы</h3>
+                        <div class="stream-date">1 ноября 2023</div>
+                        <p class="stream-description">Отвечаю на ваши вопросы о магии, страсти и жизни между мирами. Задай свой самый сокровенный вопрос.</p>
+                    </div>
+                    <a href="#" class="stream-link">Смотреть запись</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <div class="section-header">
+                <h2>СТРАСТНАЯ ГАЛЕРЕЯ</h2>
+                <p>Взгляните на завораживающие образы из мира демонического искушения</p>
+            </div>
+            <div class="gallery-grid" id="gallery-container">
+                <div class="gallery-item">
+                    <div class="gallery-img">
+                        <img src="https://i.postimg.cc/WbVDd8W7/IMG-20251026-181400-1.jpg" alt="Kutoshiro Art 1">
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-img">
+                        <img src="https://i.postimg.cc/X7nJjJX3/IMG-20251026-191017-560.jpg" alt="Kutoshiro Art 2">
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-img">
+                        <img src="https://i.postimg.cc/pVJW6HCf/IMG-20251026-191109-069.jpg" alt="Kutoshiro Art 3">
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-img">
+                        <img src="https://i.postimg.cc/NM7cS66L/IMG-20251026-191123-656.jpg" alt="Kutoshiro Art 4">
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-img">
+                        <img src="https://i.postimg.cc/htzqcWLY/IMG-20251026-191145-128.jpg" alt="Kutoshiro Art 5">
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-img">
+                        <img src="https://i.postimg.cc/mrfK4c2f/IMG-20251026-191302-383.jpg" alt="Kutoshiro Art 6">
+                    </div>
+                </div>
+            </div>
+            <div class="gallery-upload">
+                <button class="upload-btn" id="upload-button">Загрузить изображение</button>
+                <input type="file" id="file-input" accept="image/*" multiple>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2>СЛОВА ОБОЖЖЕННЫХ</h2>
+                <p>Что говорят те, кто стал свидетелем страсти Kutoshiro</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        Ее стримы - это портал в мир страсти. Огненная эстетика сочетается с удивительно теплым общением. После каждого стрима чувствую себя заново рожденным.
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">ЛС</div>
+                        <div class="author-info">
+                            <h4>Лилит Страсти</h4>
+                            <p>Демоница-подписчик</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        Никогда не видел, чтобы кто-то так искусно сочетал огонь и страсть. Ее контент - это искусство соблазнения. Каждый раз открываю для себя что-то новое о своих желаниях.
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">АБ</div>
+                        <div class="author-info">
+                            <h4>Азазель Бездны</h4>
+                            <p>Модератор</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        Страсть Kutoshiro пробуждает что-то древнее в душе. Ее поток - это не просто развлечение, это опыт перерождения. Она научила меня принимать свою темную сторону.
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">ВО</div>
+                        <div class="author-info">
+                            <h4>Вельзевул Огненный</h4>
+                            <p>Заклинатель</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>KUTOSHIRO</h3>
+                    <p>Демоническая искусительница, сливающая огонь со страстью. Присоединяйся к моему царству вечного пламени и открой для себя мир запретных наслаждений.</p>
+                    <div class="social-links">
+                        <a href="https://www.twitch.tv/kutoshiro" class="social-link"><i class="fab fa-twitch"></i></a>
+                        <a href="https://www.youtube.com/@kutoshi8107/featured" class="social-link"><i class="fab fa-youtube"></i></a>
+                        <a href="https://discord.gg/Dntks2p" class="social-link"><i class="fab fa-discord"></i></a>
+                        <a href="https://vk.com/kutovinej" class="social-link"><i class="fab fa-vk"></i></a>
+                        <a href="https://x.com/kutoshich" class="social-link"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Навигация</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home"><i class="fas fa-fire"></i> Главная</a></li>
+                        <li><a href="#about"><i class="fas fa-heart"></i> Обо мне</a></li>
+                        <li><a href="#lore"><i class="fas fa-scroll"></i> История</a></li>
+                        <li><a href="#streams"><i class="fas fa-stream"></i> Стримы</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> Преисподняя, 666</a></li>
+                        <li><a href="#"><i class="fas fa-envelope"></i> contact@kutoshiro.com</a></li>
+                        <li><a href="#"><i class="fas fa-globe"></i> www.kutoshiro.com</a></li>
+                        <li><a href="#"><i class="fab fa-discord"></i> Discord сервер</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2023 KUTOSHIRO. Все права защищены. | Создано с 🔥 огнем в душе и 💋 страстью в сердце
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Создание частиц
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 100; // Увеличил количество частиц
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Случайный размер частицы
+                const size = Math.random() * 5 + 1;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                // Случайная позиция
+                particle.style.left = `${Math.random() * 100}vw`;
+                particle.style.top = `${Math.random() * 100}vh`;
+                
+                // Случайная скорость
+                const duration = Math.random() * 20 + 10;
+                particle.style.animationDuration = `${duration}s`;
+                
+                // Случайная задержка начала анимации
+                particle.style.animationDelay = `${Math.random() * 5}s`;
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+        
+        // Загрузка изображений в галерею
+        function setupGallery() {
+            const fileInput = document.getElementById('file-input');
+            const uploadButton = document.getElementById('upload-button');
+            const galleryContainer = document.getElementById('gallery-container');
+            
+            uploadButton.addEventListener('click', () => {
+                fileInput.click();
+            });
+            
+            fileInput.addEventListener('change', (e) => {
+                const files = e.target.files;
+                
+                for (let i = 0; i < files.length; i++) {
+                    const file = files[i];
+                    
+                    if (file.type.startsWith('image/')) {
+                        const reader = new FileReader();
+                        
+                        reader.onload = (e) => {
+                            // Находим первый пустой элемент галереи
+                            const emptyItems = galleryContainer.querySelectorAll('.gallery-item .gallery-img span');
+                            
+                            if (emptyItems.length > 0) {
+                                const emptyItem = emptyItems[0].closest('.gallery-item');
+                                const galleryImg = emptyItem.querySelector('.gallery-img');
+                                
+                                // Заменяем текст на изображение
+                                galleryImg.innerHTML = '';
+                                const img = document.createElement('img');
+                                img.src = e.target.result;
+                                img.alt = 'Загруженное изображение';
+                                galleryImg.appendChild(img);
+                            } else {
+                                // Если нет пустых мест, создаем новый элемент
+                                const galleryItem = document.createElement('div');
+                                galleryItem.className = 'gallery-item';
+                                
+                                const galleryImg = document.createElement('div');
+                                galleryImg.className = 'gallery-img';
+                                
+                                const img = document.createElement('img');
+                                img.src = e.target.result;
+                                img.alt = 'Загруженное изображение';
+                                
+                                galleryImg.appendChild(img);
+                                galleryItem.appendChild(galleryImg);
+                                galleryContainer.appendChild(galleryItem);
+                            }
+                        };
+                        
+                        reader.readAsDataURL(file);
+                    }
+                }
+                
+                // Сбрасываем значение input, чтобы можно было загружать те же файлы снова
+                fileInput.value = '';
+            });
+        }
+        
+        // Плавная прокрутка для навигационных ссылок
+        function setupSmoothScroll() {
+            document.querySelectorAll('nav a, .footer-links a').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                    }
+                    
+                    // Закрываем мобильное меню после клика
+                    const navMenu = document.getElementById('nav-menu');
+                    navMenu.classList.remove('show');
+                });
+            });
+        }
+        
+        // Мобильное меню
+        function setupMobileMenu() {
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const navMenu = document.getElementById('nav-menu');
+            
+            mobileMenuBtn.addEventListener('click', () => {
+                navMenu.classList.toggle('show');
+            });
+        }
+        
+        // Легкий VR эффект при движении мыши
+        function setupVREffect() {
+            const vrEffect = document.querySelector('.vr-effect');
+            
+            document.addEventListener('mousemove', (e) => {
+                const x = e.clientX / window.innerWidth;
+                const y = e.clientY / window.innerHeight;
+                
+                vrEffect.style.background = 
+                    `radial-gradient(circle at ${x * 100}% ${y * 100}%, rgba(255, 77, 77, 0.2) 0%, transparent 50%),
+                     radial-gradient(circle at ${100 - x * 100}% ${100 - y * 100}%, rgba(157, 78, 221, 0.2) 0%, transparent 50%)`;
+            });
+        }
+        
+        // Секретный раздел с паролем
+        function setupSecretSection() {
+            const lockBtn = document.getElementById('lock-btn');
+            const modal = document.getElementById('secret-modal');
+            const closeModal = document.getElementById('close-modal');
+            const passwordForm = document.getElementById('password-form');
+            const passwordInput = document.getElementById('password-input');
+            const passwordError = document.getElementById('password-error');
+            const secretImages = document.querySelectorAll('.secret-image');
+            
+            // Правильный пароль (можно изменить)
+            const correctPassword = "2710";
+            
+            // Открытие модального окна
+            lockBtn.addEventListener('click', () => {
+                modal.style.display = 'flex';
+                passwordInput.focus();
+            });
+            
+            // Закрытие модального окна
+            closeModal.addEventListener('click', () => {
+                modal.style.display = 'none';
+                passwordInput.value = '';
+                passwordError.style.display = 'none';
+                
+                // Сбрасываем изображения к заблокированному состоянию
+                secretImages.forEach(img => {
+                    img.classList.add('locked');
+                    img.querySelector('img').style.filter = 'blur(15px)';
+                });
+            });
+            
+            // Обработка отправки формы
+            passwordForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                if (passwordInput.value === correctPassword) {
+                    // Правильный пароль - показываем изображения
+                    secretImages.forEach(img => {
+                        img.classList.remove('locked');
+                        img.querySelector('img').style.filter = 'none';
+                    });
+                    passwordError.style.display = 'none';
+                    
+                    // Автоматически закрываем модальное окно через 5 секунд
+                    setTimeout(() => {
+                        modal.style.display = 'none';
+                        passwordInput.value = '';
+                        
+                        // Сбрасываем изображения к заблокированному состоянию
+                        secretImages.forEach(img => {
+                            img.classList.add('locked');
+                            img.querySelector('img').style.filter = 'blur(15px)';
+                        });
+                    }, 5000);
+                } else {
+                    // Неправильный пароль
+                    passwordError.style.display = 'block';
+                    passwordInput.value = '';
+                    passwordInput.focus();
+                }
+            });
+            
+            // Закрытие модального окна при клике вне его
+            window.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.style.display = 'none';
+                    passwordInput.value = '';
+                    passwordError.style.display = 'none';
+                    
+                    // Сбрасываем изображения к заблокированному состоянию
+                    secretImages.forEach(img => {
+                        img.classList.add('locked');
+                        img.querySelector('img').style.filter = 'blur(15px)';
+                    });
+                }
+            });
+        }
+        
+        // Запуск при загрузке страницы
+        window.addEventListener('load', () => {
+            createParticles();
+            setupGallery();
+            setupSmoothScroll();
+            setupMobileMenu();
+            setupVREffect();
+            setupSecretSection();
+        });
+    </script>
+</body>
+</html>
